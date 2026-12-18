@@ -1,137 +1,1029 @@
-حساب الطالب حسابي
-Study Scheduler AI
-منظم المذاكرة الذكي
-تذاكر إيه الأسبوع ده؟
-سجّل بحسابك، أضف موادك أو ارفع محاضراتك ليحللها الـ AI، ويولّد لك جدولك الأسبوعي بالساعة وفق وقتك ونمطك الذهني.
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منظم المذاكرة الذكي | Study Scheduler</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-meta">
+      <span id="top-user-text">حساب الطالب</span>
+      <button class="topbar-link" id="top-auth-btn" onclick="switchTab('account')">حسابي</button>
+    </div>
+    <div class="topbar-brand">Study Scheduler AI</div>
+  </header>
 
-اختر حساباً من «حسابي» أو أنشئ حساباً جديداً للبدء.
-جدولي الأسبوعي تحليلات الـ AI المواد والمحاضرات سجل إنجازك اليومي حسابي
-39 ساعة
-خطة الأسبوع بالكامل اليوم المختار: السبت (6 ساعة مذاكرة) · من أصل 16 ساعة مطلوبة
-فترة الذروة Morning
-خطر الإرهاق -
-تنبيه هبوط في الأداء (Drop)
-ظبط أسبوعك
-اختر ظروفك وساعاتك اليومية
-أسبوع دراسة عادي أسبوع امتحانات
-يوم عادي تعبان / طاقة قليلة مسافر مشغول
-عندك كام ساعة مذاكرة في اليوم؟ 6 ساعات
+  <div class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <span class="mint-pill">منظم المذاكرة الذكي</span>
+      <h1>تذاكر إيه الأسبوع ده؟</h1>
+      <p>سجّل بحسابك، أضف موادك أو ارفع محاضراتك ليحللها الـ AI، ويولّد لك جدولك الأسبوعي بالساعة وفق وقتك ونمطك الذهني.</p>
+      <div class="status-capsule">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text">اختر حساباً من «حسابي» أو أنشئ حساباً جديداً للبدء.</span>
+      </div>
+    </section>
 
-هتبدأ الساعة كام؟ الساعة 9
+    <!-- 5 ORGANIZED TABS -->
+    <nav class="nav-tabs">
+      <button class="nav-btn active" id="nav-schedule" onclick="switchTab('schedule')">جدولي الأسبوعي</button>
+      <button class="nav-btn" id="nav-ai" onclick="switchTab('ai')">تحليلات الـ AI</button>
+      <button class="nav-btn" id="nav-materials" onclick="switchTab('materials')">المواد والمحاضرات</button>
+      <button class="nav-btn" id="nav-logger" onclick="switchTab('logger')">سجل إنجازك اليومي</button>
+      <button class="nav-btn" id="nav-account" onclick="switchTab('account')">حسابي</button>
+    </nav>
 
-ولّد جدولي الأسبوعي بالـ AI
-تنبيه ساعات الأسبوع
-أيام الأسبوع — اختر اليوم
-أسبوع دراسة عادي · يوم عادي
-السبت 6 ساعةالأحد 6 ساعةالاثنين 6 ساعةالثلاثاء 6 ساعةالأربعاء 6 ساعةالخميس 6 ساعةالجمعة 3 ساعة
-جدول يوم السبت
-6 ساعة
-09:00 - 11:00
-Math 3 2 ساعة
-صعوبة 5/5
-لا توجد محاضرات مرفوعة لهذه المادة بعد + إضافة محاضرة
-ملف المحاضرة (PDF أو TXT) No file chosen
-تقييمك لصعوبتها (1 إلى 5) 
-4
-تحليل وإضافة للجدول إلغاء
-11:00 - 13:00
-Data Structures 2 ساعة
-صعوبة 4/5
-لا توجد محاضرات مرفوعة لهذه المادة بعد + إضافة محاضرة
-ملف المحاضرة (PDF أو TXT) No file chosen
-تقييمك لصعوبتها (1 إلى 5) 
-4
-تحليل وإضافة للجدول إلغاء
-13:00 - 15:00
-AI Search & MDP 2 ساعة
-صعوبة 4/5
-لا توجد محاضرات مرفوعة لهذه المادة بعد + إضافة محاضرة
-ملف المحاضرة (PDF أو TXT) No file chosen
-تقييمك لصعوبتها (1 إلى 5) 
-4
-تحليل وإضافة للجدول إلغاء
-المتبقي خارج الجدول الأسبوعي
-ساعات لم تكفِها ساعات الأسبوع المتاحة
-كل المواد والمحاضرات موزعة بالكامل على أيام الأسبوع.
+    <!-- TAB 1: WEEKLY SCHEDULE -->
+    <section id="tab-schedule">
+      <div class="summary-banner">
+        <div class="summary-minutes" id="banner-hours">0 ساعة</div>
+        <div class="summary-meta">
+          <strong>خطة الأسبوع بالكامل</strong>
+          <span id="banner-sub">موزعة حسب أولوياتك ونمط مذاكرتك</span>
+        </div>
+      </div>
 
-قرار توزيع المجهود (الطالب MAX vs الإرهاق MIN)
--
-Heavy_First (ابدأ بالثقيل)
-أقل نتيجة مضمونة: -
+      <!-- COMPACT INSIGHT STRIP -->
+      <div class="ai-strip" id="ai-strip">
+        <div class="ai-kpi">
+          <span class="kpi-label">فترة الذروة</span>
+          <span class="kpi-val" id="kpi-peak">Morning</span>
+        </div>
+        <div class="ai-kpi">
+          <span class="kpi-label">خطر الإرهاق</span>
+          <span class="kpi-val" id="kpi-risk">-</span>
+        </div>
+      </div>
 
-Delay_Heavy (استراحة/خفيف أولاً)
-أقل نتيجة مضمونة: -
+      <div id="drop-box" class="warn-card hidden">
+        <strong id="drop-title">تنبيه هبوط في الأداء (Drop)</strong>
+        <p id="drop-text"></p>
+      </div>
 
-منحنى الطاقة والتركيز (Conditional Probability)
-الذروة: - · التسويف: -
-السياسة المثلى لإدارة الجهد (Value Iteration)
--
-الحالة (State)	القرار الأمثل π*(s)	القيمة V*(s)	خطر الإرهاق / التأخر
-شرح خوارزميات البحث في المنهج
-DFS · BFS · Greedy · A*
-الخوارزمية	آلية العمل / المعادلة	أهم المميزات والعيوب	دورها في تنظيم الجدول
-DFS	Stack (LIFO)	يستكشف أعمق فرع أولاً مع Backtracking؛ يستهلك ذاكرة أقل لكن لا يضمن الحل الأمثل.	توليد مسار مذاكرة كامل بسرعة دون ضمان أقل جهد معرفي.
-BFS	Queue (FIFO)	يستكشف كل مستوى قبل التالي؛ يضمن أقصر مسار في الـ Unweighted Graphs لكن يستهلك ذاكرة أكبر.	إيجاد أقل عدد من خطوات الجدولة، دون مراعاة أوزان الصعوبة والإرهاق.
-Greedy Best-First	f(n) = h(n)	سريع لأنه يتجه نحو الأقرب للهدف وفق الـ Heuristic فقط، لكنه يتجاهل التكلفة الفعلية g(n).	تقدير سريع للخطوة القادمة مع احتمالية اختيار ترتيب أعلى جهداً.
-A* Search	f(n) = g(n) + h(n)	يوازن بين التكلفة الفعلية g(n) والتقديرية h(n)؛ يضمن الحل الأمثل بشرط أن يكون h(n) مقبولاً (Admissible).	اختيار أفضل ترتيب للجلسات والاستراحات بأقل إرهاق معرفي ممكن.
-شرط الـ Admissible Heuristic: ألا يبالغ التقدير h(n) في تكلفة الوصول للهدف (h(n) ≤ h*(n)). في هذا المشروع يتم حسابه كحد أدنى مضمون للساعات المتبقية.
+      <div class="card">
+        <div class="card-head">
+          <h2>ظبط أسبوعك</h2>
+          <span class="card-note">اختر ظروفك وساعاتك اليومية</span>
+        </div>
 
-رفع محاضرة وتحليلها بالـ AI
-PDF أو TXT
-يحلل الـ AI الصعوبة الطبيعية للمحاضرة ويقارنها بتقييمك لتحديد الساعات المناسبة، ثم يعيد تحديث «جدولي الأسبوعي» تلقائياً.
+        <div class="segmented" id="week-seg">
+          <button class="seg-btn active" onclick="setWeekMode(false, 'أسبوع دراسة عادي', this)">أسبوع دراسة عادي</button>
+          <button class="seg-btn" onclick="setWeekMode(true, 'أسبوع امتحانات (+25% للمواد الصعبة)', this)">أسبوع امتحانات</button>
+        </div>
 
-اسم المادة 
-مثال: Math 3 أو AI
-تقييمك لصعوبتها (1 إلى 5) 
-4
-ملف المحاضرة No file chosen تحليل المحاضرة وإضافتها للجدول
-المحاضرات المحللة
-إضافة مادة جديدة للأسبوع
-تُحفظ في حسابك وتُوزع على الأسبوع
-اسم المادة 
-مثال: Algorithms
-صعوبتها بالنسبة لك (1-5) 
-4
-عدد الساعات المطلوبة في الأسبوع 
-4
-لون التمييز 
-أحمر داكن
-حفظ المادة والانتقال للجدول
-موادي الحالية
-سجّل إنجازك اليومي
-ليتعلّم النظام نمط مذاكرتك وتسويفك خلال الأسبوع
-المادة / المحاضرة 
-مثال: Math 3
-الفترة 
-الصباح (Morning)
-الصعوبة 
-صعب (Hard)
-الطاقة 
-نشيط (High)
-درجة التركيز (0 - 100) 
-85
-الحالة 
-أنجزتها
-حفظ في سجلي
-حسابات جاهزة للتجربة السريعة
-بيانات أسبوع كامل جاهزة
-عمر (نشيط ومستقر) سلمى (عندها Drop) يوسف (تسويف ليلي)
-تسجيل الدخول أو إنشاء حساب
-تسجيل الدخول حساب جديد
-اسم المستخدم أو الإيميل 
-omar_peak
- كلمة المرور 
-••••••
- دخول
-الاسم بالكامل 
-أحمد محمد
-اسم المستخدم 
-ahmed_cs
-الإيميل 
-student@uni.edu
-كلمة المرور (6 أحرف على الأقل) 
-••••••
- إنشاء حساب
-مرحباً
-تسجيل الخروج
-Study Scheduler AI — تحليل المحاضرات، تتبع النمط الأسبوعي، وجدولة أسبوعية ذكية بالساعة.
+        <div class="segmented" id="day-seg">
+          <button class="seg-btn active" onclick="setDayMode('يوم عادي', 'High Focus', this)">يوم عادي</button>
+          <button class="seg-btn" onclick="setDayMode('تعبان / طاقة قليلة', 'Tired / Low Energy', this)">تعبان / طاقة قليلة</button>
+          <button class="seg-btn" onclick="setDayMode('مسافر / وقت محدود', 'Tired / Low Energy', this)">مسافر</button>
+          <button class="seg-btn" onclick="setDayMode('مشغول / تركيز عالٍ', 'High Focus', this)">مشغول</button>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>عندك كام ساعة مذاكرة في اليوم؟</span>
+            <span class="slider-val" id="hours-val">6 ساعات</span>
+          </div>
+          <input type="range" id="hours-slider" min="1" max="12" value="6" oninput="updateSliders()" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>هتبدأ الساعة كام؟</span>
+            <span class="slider-val" id="start-val">الساعة 9</span>
+          </div>
+          <input type="range" id="start-slider" min="6" max="20" value="9" oninput="updateSliders()" />
+        </div>
+
+        <button class="btn-main" onclick="buildWeeklyPlan()">ولّد جدولي الأسبوعي بالـ AI</button>
+      </div>
+
+      <div id="warn-box" class="warn-card hidden">
+        <strong>تنبيه ساعات الأسبوع</strong>
+        <p id="warn-text"></p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>أيام الأسبوع — اختر اليوم</h2>
+          <span class="card-note" id="plan-mode-note">أسبوع دراسة عادي · يوم عادي</span>
+        </div>
+        <div class="day-tabs" id="day-tabs"></div>
+
+        <div class="card-head" style="margin-top:8px;">
+          <h2 id="selected-day-title">جدول يوم السبت</h2>
+          <span class="card-note" id="selected-day-hours">0 ساعة</span>
+        </div>
+        <div class="block-list" id="sessions-container"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>المتبقي خارج الجدول الأسبوعي</h2>
+          <span class="card-note">ساعات لم تكفِها ساعات الأسبوع المتاحة</span>
+        </div>
+        <div id="remaining-container"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: AI ANALYTICS -->
+    <section id="tab-ai" class="hidden">
+      <div class="card">
+        <div class="card-head">
+          <h2>قرار توزيع المجهود (<bdi dir="rtl">الطالب <span dir="ltr">MAX</span></bdi> <span dir="ltr">vs</span> <bdi dir="rtl">الإرهاق <span dir="ltr">MIN</span></bdi>)</h2>
+          <span class="card-note" id="minimax-branch-badge">-</span>
+        </div>
+        <div class="minimax-grid">
+          <div class="minimax-box" id="mm-heavy-box">
+            <strong>Heavy_First (ابدأ بالثقيل)</strong>
+            <p class="card-note" id="mm-heavy-score">أقل نتيجة مضمونة: -</p>
+          </div>
+          <div class="minimax-box" id="mm-delay-box">
+            <strong>Delay_Heavy (استراحة/خفيف أولاً)</strong>
+            <p class="card-note" id="mm-delay-score">أقل نتيجة مضمونة: -</p>
+          </div>
+        </div>
+        <p class="card-note" id="mm-rec" style="margin-top:10px; color:var(--teal); font-weight:600;"></p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>منحنى الطاقة والتركيز (Conditional Probability)</h2>
+          <span class="card-note" id="behavior-slots-note">الذروة: - · التسويف: -</span>
+        </div>
+        <div id="energy-curve-box"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>السياسة المثلى لإدارة الجهد (Value Iteration)</h2>
+          <span class="card-note" id="mdp-meta-note">-</span>
+        </div>
+        <div class="ai-table-wrap">
+          <table class="ai-table">
+            <thead>
+              <tr>
+                <th>الحالة (State)</th>
+                <th>القرار الأمثل π*(s)</th>
+                <th>القيمة V*(s)</th>
+                <th>خطر الإرهاق / التأخر</th>
+              </tr>
+            </thead>
+            <tbody id="mdp-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>شرح خوارزميات البحث في المنهج</h2>
+          <span class="card-note">DFS · BFS · Greedy · A*</span>
+        </div>
+        <div class="ai-table-wrap">
+          <table class="ai-table">
+            <thead>
+              <tr>
+                <th>الخوارزمية</th>
+                <th>آلية العمل / المعادلة</th>
+                <th>أهم المميزات والعيوب</th>
+                <th>دورها في تنظيم الجدول</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>DFS</strong></td>
+                <td><span dir="ltr">Stack (LIFO)</span></td>
+                <td>يستكشف أعمق فرع أولاً مع <span dir="ltr">Backtracking</span>؛ يستهلك ذاكرة أقل لكن لا يضمن الحل الأمثل.</td>
+                <td>توليد مسار مذاكرة كامل بسرعة دون ضمان أقل جهد معرفي.</td>
+              </tr>
+              <tr>
+                <td><strong>BFS</strong></td>
+                <td><span dir="ltr">Queue (FIFO)</span></td>
+                <td>يستكشف كل مستوى قبل التالي؛ يضمن أقصر مسار في الـ <span dir="ltr">Unweighted Graphs</span> لكن يستهلك ذاكرة أكبر.</td>
+                <td>إيجاد أقل عدد من خطوات الجدولة، دون مراعاة أوزان الصعوبة والإرهاق.</td>
+              </tr>
+              <tr>
+                <td><strong>Greedy Best-First</strong></td>
+                <td><span dir="ltr">f(n) = h(n)</span></td>
+                <td>سريع لأنه يتجه نحو الأقرب للهدف وفق الـ <span dir="ltr">Heuristic</span> فقط، لكنه يتجاهل التكلفة الفعلية <span dir="ltr">g(n)</span>.</td>
+                <td>تقدير سريع للخطوة القادمة مع احتمالية اختيار ترتيب أعلى جهداً.</td>
+              </tr>
+              <tr class="best-row">
+                <td><strong>A* Search</strong></td>
+                <td><span dir="ltr">f(n) = g(n) + h(n)</span></td>
+                <td>يوازن بين التكلفة الفعلية <span dir="ltr">g(n)</span> والتقديرية <span dir="ltr">h(n)</span>؛ يضمن الحل الأمثل بشرط أن يكون <span dir="ltr">h(n)</span> مقبولاً (<span dir="ltr">Admissible</span>).</td>
+                <td>اختيار أفضل ترتيب للجلسات والاستراحات بأقل إرهاق معرفي ممكن.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="card-note" style="margin-top:10px;">
+          شرط الـ <strong>Admissible Heuristic</strong>: ألا يبالغ التقدير <span dir="ltr">h(n)</span> في تكلفة الوصول للهدف (<span dir="ltr">h(n) &le; h*(n)</span>). في هذا المشروع يتم حسابه كحد أدنى مضمون للساعات المتبقية.
+        </p>
+      </div>
+    </section>
+
+    <!-- TAB 3: SUBJECTS & LECTURE UPLOAD -->
+    <section id="tab-materials" class="hidden">
+      <div class="card">
+        <div class="card-head">
+          <h2>رفع محاضرة وتحليلها بالـ AI</h2>
+          <span class="card-note">PDF أو TXT</span>
+        </div>
+        <p class="card-note" style="margin-bottom:10px;">
+          يحلل الـ AI الصعوبة الطبيعية للمحاضرة ويقارنها بتقييمك لتحديد الساعات المناسبة، ثم يعيد تحديث «جدولي الأسبوعي» تلقائياً.
+        </p>
+        <form onsubmit="uploadLecture(event)">
+          <div class="form-grid">
+            <div>
+              <label class="field-lbl">اسم المادة</label>
+              <input type="text" id="lec-subject" required placeholder="مثال: Math 3 أو AI" />
+            </div>
+            <div>
+              <label class="field-lbl">تقييمك لصعوبتها (1 إلى 5)</label>
+              <input type="number" id="lec-user-diff" min="1" max="5" value="4" required />
+            </div>
+          </div>
+          <label class="field-lbl">ملف المحاضرة</label>
+          <input type="file" id="lec-file" accept=".pdf,.txt,.md" required style="padding:8px; background:var(--card-soft); border:1px solid var(--border); border-radius:8px; width:100%;" />
+          <button type="submit" class="btn-main" id="upload-btn">تحليل المحاضرة وإضافتها للجدول</button>
+        </form>
+        <div id="lec-msg" class="msg"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>المحاضرات المحللة</h2>
+        </div>
+        <div id="lectures-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>إضافة مادة جديدة للأسبوع</h2>
+          <span class="card-note">تُحفظ في حسابك وتُوزع على الأسبوع</span>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label class="field-lbl">اسم المادة</label>
+            <input type="text" id="subj-name" placeholder="مثال: Algorithms" />
+          </div>
+          <div>
+            <label class="field-lbl">صعوبتها بالنسبة لك (1-5)</label>
+            <input type="number" id="subj-diff" min="1" max="5" value="4" />
+          </div>
+          <div>
+            <label class="field-lbl">عدد الساعات المطلوبة في الأسبوع</label>
+            <input type="number" id="subj-hours" min="0.5" max="40" step="0.5" value="4" />
+          </div>
+          <div>
+            <label class="field-lbl">لون التمييز</label>
+            <select id="subj-color">
+              <option value="#b91c1c">أحمر داكن</option>
+              <option value="#0f5c4d">أخضر زمردي</option>
+              <option value="#7c3aed">بنفسجي</option>
+              <option value="#0284c7">أزرق</option>
+              <option value="#d97706">برتقالي</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-main" onclick="addSubject()">حفظ المادة والانتقال للجدول</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>موادي الحالية</h2>
+          <span class="card-note" id="total-subjects-hrs"></span>
+        </div>
+        <div id="subjects-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: DAILY HABIT LOGGER -->
+    <section id="tab-logger" class="hidden">
+      <div class="card">
+        <div class="card-head">
+          <h2>سجّل إنجازك اليومي</h2>
+          <span class="card-note">ليتعلّم النظام نمط مذاكرتك وتسويفك خلال الأسبوع</span>
+        </div>
+        <form onsubmit="submitLog(event)">
+          <div class="form-grid">
+            <div>
+              <label class="field-lbl">المادة / المحاضرة</label>
+              <input type="text" id="log-task" required placeholder="مثال: Math 3" />
+            </div>
+            <div>
+              <label class="field-lbl">الفترة</label>
+              <select id="log-time">
+                <option value="Morning">الصباح (Morning)</option>
+                <option value="Afternoon">الظهر (Afternoon)</option>
+                <option value="Evening">المساء (Evening)</option>
+                <option value="Night">الليل (Night)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-lbl">الصعوبة</label>
+              <select id="log-diff">
+                <option value="Hard">صعب (Hard)</option>
+                <option value="Medium">متوسط (Medium)</option>
+                <option value="Easy">سهل (Easy)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-lbl">الطاقة</label>
+              <select id="log-energy">
+                <option value="High">نشيط (High)</option>
+                <option value="Medium">عادي (Medium)</option>
+                <option value="Low">مرهق (Low)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-lbl">درجة التركيز (0 - 100)</label>
+              <input type="number" id="log-focus" min="0" max="100" value="85" required />
+            </div>
+            <div>
+              <label class="field-lbl">الحالة</label>
+              <select id="log-completed">
+                <option value="true">أنجزتها</option>
+                <option value="false">تسويف / تأجيل</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn-main">حفظ في سجلي</button>
+        </form>
+        <div id="log-msg" class="msg"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ACCOUNT -->
+    <section id="tab-account" class="hidden">
+      <div class="card">
+        <div class="card-head">
+          <h2>حسابات جاهزة للتجربة السريعة</h2>
+          <span class="card-note">بيانات أسبوع كامل جاهزة</span>
+        </div>
+        <div class="segmented">
+          <button class="seg-btn" onclick="demoLogin('omar_peak')">عمر (نشيط ومستقر)</button>
+          <button class="seg-btn" onclick="demoLogin('salma_drop')">سلمى (عندها Drop)</button>
+          <button class="seg-btn" onclick="demoLogin('youssef_procrastinator')">يوسف (تسويف ليلي)</button>
+        </div>
+      </div>
+
+      <div id="auth-card" class="card">
+        <div class="card-head">
+          <h2>تسجيل الدخول أو إنشاء حساب</h2>
+        </div>
+        <div class="segmented">
+          <button class="seg-btn active" id="auth-tab-login" onclick="toggleAuthMode('login')">تسجيل الدخول</button>
+          <button class="seg-btn" id="auth-tab-reg" onclick="toggleAuthMode('register')">حساب جديد</button>
+        </div>
+
+        <form id="login-form" onsubmit="handleLogin(event)">
+          <label class="field-lbl">اسم المستخدم أو الإيميل</label>
+          <input type="text" id="login-ident" required placeholder="omar_peak" />
+          <label class="field-lbl">كلمة المرور</label>
+          <input type="password" id="login-pass" required placeholder="••••••" />
+          <button type="submit" class="btn-main">دخول</button>
+        </form>
+
+        <form id="register-form" class="hidden" onsubmit="handleRegister(event)">
+          <label class="field-lbl">الاسم بالكامل</label>
+          <input type="text" id="reg-name" required placeholder="أحمد محمد" />
+          <div class="form-grid">
+            <div>
+              <label class="field-lbl">اسم المستخدم</label>
+              <input type="text" id="reg-user" required placeholder="ahmed_cs" />
+            </div>
+            <div>
+              <label class="field-lbl">الإيميل</label>
+              <input type="email" id="reg-email" required placeholder="student@uni.edu" />
+            </div>
+          </div>
+          <label class="field-lbl">كلمة المرور (6 أحرف على الأقل)</label>
+          <input type="password" id="reg-pass" required minlength="6" placeholder="••••••" />
+          <button type="submit" class="btn-main">إنشاء حساب</button>
+        </form>
+        <div id="auth-msg" class="msg"></div>
+      </div>
+
+      <div id="profile-card" class="card hidden">
+        <div class="card-head">
+          <h2 id="profile-name">مرحباً</h2>
+          <button class="btn-outline" onclick="logout()">تسجيل الخروج</button>
+        </div>
+        <p class="card-note" id="profile-email"></p>
+      </div>
+    </section>
+
+    <p class="footer-note" id="footer-db-info">
+      Study Scheduler AI — تحليل المحاضرات، تتبع النمط الأسبوعي، وجدولة أسبوعية ذكية بالساعة.
+    </p>
+  </div>
+
+  <script>
+    const WEEK_DAYS = ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"];
+    const DEFAULT_ALGORITHM = "A* Search";
+    let authToken = localStorage.getItem("scheduler_token") || "";
+    let examMode = false;
+    let weekModeLabel = "أسبوع دراسة عادي";
+    let dayMode = "يوم عادي";
+    let engineEnergyState = "High Focus";
+    let selectedDay = "السبت";
+    let currentWeeklyData = null;
+
+    let guestSubjects = [
+      { id: 1, name: "Math 3", natural_difficulty: 4, user_difficulty: 5, hours: 6.0, color: "#b91c1c" },
+      { id: 2, name: "Data Structures", natural_difficulty: 4, user_difficulty: 4, hours: 5.0, color: "#15803d" },
+      { id: 3, name: "AI Search & MDP", natural_difficulty: 4, user_difficulty: 4, hours: 5.0, color: "#0284c7" },
+    ];
+
+    function escapeHtml(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function switchTab(tab) {
+      ["schedule", "ai", "materials", "logger", "account"].forEach((t) => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
+        document.getElementById(`nav-${t}`).classList.toggle("active", t === tab);
+      });
+      if (tab === "materials") loadSubjectsAndLectures();
+    }
+
+    function setWeekMode(isExam, label, btn) {
+      examMode = isExam;
+      weekModeLabel = label;
+      document.querySelectorAll("#week-seg .seg-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function setDayMode(label, energyState, btn) {
+      dayMode = label;
+      engineEnergyState = energyState;
+      document.querySelectorAll("#day-seg .seg-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function updateSliders() {
+      const h = document.getElementById("hours-slider").value;
+      const s = document.getElementById("start-slider").value;
+      document.getElementById("hours-val").textContent = `${h} ساعات`;
+      document.getElementById("start-val").textContent = `الساعة ${s}`;
+    }
+
+    function diffClass(d) {
+      if (d >= 4) return "diff-pill diff-high";
+      if (d === 3) return "diff-pill diff-mid";
+      return "diff-pill diff-low";
+    }
+
+    async function api(path, options = {}) {
+      const headers = options.headers || {};
+      if (!(options.body instanceof FormData)) {
+        headers["Content-Type"] = "application/json";
+      }
+      if (authToken) headers["Authorization"] = `Bearer ${authToken}`;
+      const res = await fetch(path, { ...options, headers });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || "حدث خطأ");
+      return data;
+    }
+
+    function buildGuestWeekly(availHours, startHour) {
+      const days = {};
+      WEEK_DAYS.forEach((dayName, idx) => {
+        const rotated = guestSubjects.slice(idx % guestSubjects.length).concat(guestSubjects.slice(0, idx % guestSubjects.length));
+        let cur = startHour;
+        let used = 0;
+        const cap = dayName === "الجمعة" ? Math.max(1, Math.floor(availHours / 2)) : availHours;
+        const sessions = [];
+        for (const s of rotated) {
+          if (used >= cap) break;
+          const hrs = Math.min(2, cap - used);
+          if (hrs <= 0) break;
+          const range = `${String(cur % 24).padStart(2, "0")}:00 - ${String((cur + hrs) % 24).padStart(2, "0")}:00`;
+          sessions.push({
+            subject_name: s.name,
+            time_range: range,
+            hours: hrs,
+            diff: s.user_difficulty,
+            color: s.color,
+            is_break: false,
+            lectures: [],
+          });
+          cur += hrs;
+          used += hrs;
+        }
+        days[dayName] = { day_name: dayName, sessions, planned_hours: used };
+      });
+      const totalPlanned = Object.values(days).reduce((a, d) => a + d.planned_hours, 0);
+      return {
+        days,
+        week_days: WEEK_DAYS,
+        total_planned_hours: totalPlanned,
+        total_required_hours: 16.0,
+        unscheduled: [],
+      };
+    }
+
+    function renderAIInsights(data) {
+      const behavior = data.behavior || {};
+      const mdp = data.mdp || {};
+      const minimax = data.minimax || {};
+      const curve = data.energy_curve || [];
+
+      document.getElementById("kpi-peak").textContent = behavior.peak_slot || "Morning";
+      document.getElementById("kpi-risk").textContent = mdp.overall_burnout_risk_pct != null ? `${mdp.overall_burnout_risk_pct}%` : "-";
+
+      // Decision card (no "Minimax" term, Arabic "مقابل" replaced with "vs")
+      if (minimax.optimal_branch) {
+        document.getElementById("minimax-branch-badge").textContent = `القرار: ${minimax.optimal_branch}`;
+        document.getElementById("mm-heavy-score").textContent = `أقل نتيجة مضمونة: ${minimax.heavy_first_min_score}`;
+        document.getElementById("mm-delay-score").textContent = `أقل نتيجة مضمونة: ${minimax.delay_heavy_min_score}`;
+        document.getElementById("mm-heavy-box").classList.toggle("winner", minimax.optimal_branch === "Heavy_First");
+        document.getElementById("mm-delay-box").classList.toggle("winner", minimax.optimal_branch === "Delay_Heavy");
+        const cleanRec = String(minimax.recommendation || "")
+          .replace(/\bMinimax\b\s*/gi, "")
+          .replace(/مقابل/g, "vs")
+          .replace(/^اختار/, "تم اختيار");
+        document.getElementById("mm-rec").textContent = cleanRec;
+      }
+
+      // Energy Curve
+      document.getElementById("behavior-slots-note").textContent =
+        `الذروة: ${behavior.peak_slot || "-"} · التسويف: ${behavior.procrastination_slot || "-"}`;
+      if (curve.length) {
+        document.getElementById("energy-curve-box").innerHTML = curve
+          .map(
+            (pt) => `<div class="curve-row">
+              <div class="curve-head">
+                <strong>${escapeHtml(pt.time_of_day)}</strong>
+                <span class="card-note">تركيز ${pt.avg_focus}% · P(Hard|High)=${pt.p_hard_high_energy}% · P(Hard|Low)=${pt.p_hard_low_energy}%</span>
+              </div>
+              <div class="curve-track">
+                <div class="curve-fill" style="width:${Math.min(100, Math.max(5, pt.avg_focus))}%"></div>
+              </div>
+            </div>`
+          )
+          .join("");
+      }
+
+      // Optimal Policy Table (no "MDP" term)
+      if (mdp.policy) {
+        document.getElementById("mdp-meta-note").textContent = `γ=${mdp.gamma} · ${mdp.iterations} iterations · الخطر الكلي ${mdp.overall_burnout_risk_pct}%`;
+        document.getElementById("mdp-tbody").innerHTML = Object.entries(mdp.policy)
+          .map(
+            ([state, info]) => `<tr>
+              <td>${escapeHtml(state)}</td>
+              <td><strong>${escapeHtml(info.optimal_action)}</strong></td>
+              <td>${info.state_value}</td>
+              <td>${info.burnout_or_behind_risk_pct}%</td>
+            </tr>`
+          )
+          .join("");
+      }
+    }
+
+    async function buildWeeklyPlan() {
+      const availHours = parseInt(document.getElementById("hours-slider").value, 10);
+      const startHour = parseInt(document.getElementById("start-slider").value, 10);
+      document.getElementById("plan-mode-note").textContent = `${weekModeLabel} · ${dayMode}`;
+
+      if (!authToken) {
+        currentWeeklyData = buildGuestWeekly(availHours, startHour);
+        document.getElementById("drop-box").classList.add("hidden");
+        renderWeeklyUI();
+        return;
+      }
+
+      const data = await api("/api/agents/weekly-schedule", {
+        method: "POST",
+        body: JSON.stringify({
+          energy_state: engineEnergyState,
+          avail_hours: availHours,
+          start_hour: startHour,
+          algorithm: DEFAULT_ALGORITHM,
+          exam_mode: examMode,
+        }),
+      });
+
+      const dropBox = document.getElementById("drop-box");
+      if (data.behavior.drop_detected) {
+        dropBox.classList.remove("hidden");
+        document.getElementById("drop-title").textContent = `تنبيه ${data.behavior.drop_type} — تم تعديل الجدول الأسبوعي تلقائياً`;
+        document.getElementById("drop-text").textContent = data.behavior.drop_message;
+      } else {
+        dropBox.classList.add("hidden");
+      }
+
+      currentWeeklyData = data.weekly;
+      renderAIInsights(data);
+      renderWeeklyUI();
+    }
+
+    function selectDay(dayName) {
+      selectedDay = dayName;
+      renderWeeklyUI();
+    }
+
+    function renderWeeklyUI() {
+      if (!currentWeeklyData) return;
+      const w = currentWeeklyData;
+      const daysList = w.week_days || WEEK_DAYS;
+      if (!w.days[selectedDay]) selectedDay = daysList[0];
+
+      document.getElementById("banner-hours").textContent = `${w.total_planned_hours} ساعة`;
+      document.getElementById("banner-sub").textContent =
+        `اليوم المختار: ${selectedDay} (${w.days[selectedDay].planned_hours} ساعة مذاكرة) · من أصل ${w.total_required_hours} ساعة مطلوبة`;
+
+      const warnBox = document.getElementById("warn-box");
+      if (w.unscheduled && w.unscheduled.length > 0) {
+        warnBox.classList.remove("hidden");
+        document.getElementById("warn-text").textContent =
+          `المطلوب للأسبوع ${w.total_required_hours} ساعة والمجدول ${w.total_planned_hours} ساعة. زوّد ساعات اليوم أو قلّل ساعات بعض المواد.`;
+      } else {
+        warnBox.classList.add("hidden");
+      }
+
+      let tabsHtml = "";
+      for (const dayName of daysList) {
+        const dObj = w.days[dayName] || { planned_hours: 0 };
+        const activeCls = dayName === selectedDay ? "active" : "";
+        tabsHtml += `<button class="day-pill ${activeCls}" onclick="selectDay('${escapeHtml(dayName)}')">
+          <span>${escapeHtml(dayName)}</span>
+          <small>${dObj.planned_hours} ساعة</small>
+        </button>`;
+      }
+      document.getElementById("day-tabs").innerHTML = tabsHtml;
+
+      const dayData = w.days[selectedDay] || { sessions: [], planned_hours: 0 };
+      document.getElementById("selected-day-title").textContent = `جدول يوم ${selectedDay}`;
+      document.getElementById("selected-day-hours").textContent = `${dayData.planned_hours} ساعة`;
+
+      let html = "";
+      dayData.sessions.forEach((s, idx) => {
+        const lecs = s.lectures || [];
+        const lecChips = lecs.length
+          ? `<div class="lec-chips">${lecs
+              .map(
+                (l) =>
+                  `<span class="lec-chip">${escapeHtml(l.filename)} (${l.adjusted_hours} س · صعوبة ${l.natural_difficulty}/5) <button type="button" onclick="removeLecture(${Number(l.id)})" title="حذف المحاضرة" style="border:none;background:none;color:var(--rose-text);font-weight:800;cursor:pointer;margin-right:4px;">×</button></span>`
+              )
+              .join("")}</div>`
+          : `<span class="card-note">لا توجد محاضرات مرفوعة لهذه المادة بعد</span>`;
+
+        const addBtnAndForm = s.is_break
+          ? ""
+          : `<div class="session-sub">
+              ${lecChips}
+              <button class="btn-inline-add" type="button" onclick="toggleInlineUpload(${idx})">+ إضافة محاضرة</button>
+            </div>
+            <div id="inline-upload-${idx}" class="inline-upload-box hidden">
+              <form onsubmit="uploadInlineLecture(event, ${idx})">
+                <div class="form-grid">
+                  <div>
+                    <label class="field-lbl">ملف المحاضرة (PDF أو TXT)</label>
+                    <input type="file" id="inline-file-${idx}" accept=".pdf,.txt,.md" required style="padding:6px; background:var(--bg); border:1px solid var(--border); border-radius:8px; width:100%;" />
+                  </div>
+                  <div>
+                    <label class="field-lbl">تقييمك لصعوبتها (1 إلى 5)</label>
+                    <input type="number" id="inline-diff-${idx}" min="1" max="5" value="4" required />
+                  </div>
+                </div>
+                <div class="inline-upload-actions">
+                  <button type="submit" class="btn-main" id="inline-btn-${idx}" style="margin-top:0;">تحليل وإضافة للجدول</button>
+                  <button type="button" class="btn-outline" onclick="toggleInlineUpload(${idx})">إلغاء</button>
+                </div>
+                <div id="inline-msg-${idx}" class="msg"></div>
+              </form>
+            </div>`;
+
+        html += `<div class="session-card">
+          <div class="block-row">
+            <div class="block-right">
+              <span class="block-time" style="min-width:92px;">${escapeHtml(s.time_range)}</span>
+              <span class="block-stripe" style="background:${escapeHtml(s.color)}"></span>
+              <div class="block-info">
+                <strong>${escapeHtml(s.subject_name)}</strong>
+                <span>${s.hours} ساعة</span>
+              </div>
+            </div>
+            <span class="${diffClass(s.diff)}">صعوبة ${s.diff}/5</span>
+          </div>
+          ${addBtnAndForm}
+        </div>`;
+      });
+
+      document.getElementById("sessions-container").innerHTML =
+        html || `<p class="card-note">لا توجد جلسات مجدولة لهذا اليوم — أضف مواد من تبويب «المواد والمحاضرات».</p>`;
+
+      let remHtml = "";
+      for (const r of w.unscheduled || []) {
+        remHtml += `<div class="subject-row">
+          <div class="dot-name"><span class="color-dot" style="background:${escapeHtml(r.color)}"></span>${escapeHtml(r.name)}</div>
+          <span class="card-note">فاضل ${r.remaining_hours} ساعة</span>
+        </div>`;
+      }
+      document.getElementById("remaining-container").innerHTML =
+        remHtml || `<p class="card-note">كل المواد والمحاضرات موزعة بالكامل على أيام الأسبوع.</p>`;
+    }
+
+    function toggleInlineUpload(idx) {
+      const box = document.getElementById(`inline-upload-${idx}`);
+      if (box) box.classList.toggle("hidden");
+    }
+
+    async function uploadInlineLecture(e, idx) {
+      e.preventDefault();
+      const msg = document.getElementById(`inline-msg-${idx}`);
+      if (!authToken) {
+        msg.className = "msg err";
+        msg.textContent = "سجّل الدخول أو اختر حساباً من «حسابي» أولاً.";
+        return;
+      }
+
+      const dayData = currentWeeklyData.days[selectedDay];
+      const subjectName = dayData.sessions[idx].subject_name;
+      const fileInput = document.getElementById(`inline-file-${idx}`);
+      const diffInput = document.getElementById(`inline-diff-${idx}`);
+      if (!fileInput.files.length) return;
+
+      const form = new FormData();
+      form.append("file", fileInput.files[0]);
+      form.append("subject_name", subjectName);
+      form.append("user_difficulty", diffInput.value);
+
+      const btn = document.getElementById(`inline-btn-${idx}`);
+      btn.textContent = "جاري التحليل بالـ AI...";
+      btn.disabled = true;
+
+      try {
+        await api("/api/lectures/upload", { method: "POST", body: form });
+        await buildWeeklyPlan();
+        await loadSubjectsAndLectures();
+      } catch (err) {
+        msg.className = "msg err";
+        msg.textContent = err.message;
+        btn.textContent = "تحليل وإضافة للجدول";
+        btn.disabled = false;
+      }
+    }
+
+    async function loadSubjectsAndLectures() {
+      if (!authToken) {
+        document.getElementById("lectures-list").innerHTML = `<p class="card-note">سجّل الدخول أو اختر حساباً من «حسابي» لرفع وتحليل المحاضرات.</p>`;
+        let html = "";
+        guestSubjects.forEach((s) => {
+          html += `<div class="subject-row"><div class="dot-name"><span class="color-dot" style="background:${escapeHtml(s.color)}"></span>${escapeHtml(s.name)}</div><span class="card-note">${s.hours} ساعة</span></div>`;
+        });
+        document.getElementById("subjects-list").innerHTML = html;
+        return;
+      }
+
+      const [subjRes, lecRes] = await Promise.all([api("/api/subjects"), api("/api/lectures")]);
+
+      let lHtml = "";
+      if (!lecRes.lectures.length) {
+        lHtml = `<p class="card-note">لم يتم رفع محاضرات بعد.</p>`;
+      } else {
+        for (const l of lecRes.lectures) {
+          const adjHrs = (l.adjusted_minutes / 60).toFixed(1);
+          lHtml += `<div class="algo-card">
+            <div class="card-head" style="margin-bottom:6px;">
+              <h3 style="margin-bottom:0;">${escapeHtml(l.subject_name)} — ${escapeHtml(l.filename)} (${l.pages} صفحة)</h3>
+              <button class="btn-outline" type="button" onclick="removeLecture(${Number(l.id)})">حذف</button>
+            </div>
+            <p class="card-note"><strong>الصعوبة الطبيعية (AI):</strong> ${l.natural_difficulty}/5 | <strong>تقييمك:</strong> ${l.user_difficulty}/5 | <strong>الوقت المخصص:</strong> ${adjHrs} ساعة</p>
+            <p class="card-note" style="color:var(--teal); margin-top:4px;">${escapeHtml(l.level_assessment)}</p>
+          </div>`;
+        }
+      }
+      document.getElementById("lectures-list").innerHTML = lHtml;
+
+      const totalHrs = subjRes.subjects.reduce((a, s) => a + Number(s.hours), 0);
+      document.getElementById("total-subjects-hrs").textContent = `الإجمالي: ${totalHrs} ساعة أسبوعياً`;
+      let sHtml = "";
+      for (const s of subjRes.subjects) {
+        sHtml += `<div class="subject-row">
+          <div class="dot-name">
+            <span class="color-dot" style="background:${escapeHtml(s.color)}"></span>
+            <span>${escapeHtml(s.name)} <small style="color:var(--muted)">(صعوبة ${s.user_difficulty}/5 · ${s.hours} ساعة)</small></span>
+          </div>
+          <button class="btn-outline" onclick="removeSubject(${Number(s.id)})">حذف</button>
+        </div>`;
+      }
+      document.getElementById("subjects-list").innerHTML = sHtml;
+    }
+
+    async function uploadLecture(e) {
+      e.preventDefault();
+      const msg = document.getElementById("lec-msg");
+      if (!authToken) {
+        msg.className = "msg err";
+        msg.textContent = "سجّل الدخول من «حسابي» أولاً.";
+        return;
+      }
+      const fileInput = document.getElementById("lec-file");
+      if (!fileInput.files.length) return;
+
+      const form = new FormData();
+      form.append("file", fileInput.files[0]);
+      form.append("subject_name", document.getElementById("lec-subject").value);
+      form.append("user_difficulty", document.getElementById("lec-user-diff").value);
+
+      const btn = document.getElementById("upload-btn");
+      btn.textContent = "جاري التحليل بالـ AI...";
+      btn.disabled = true;
+
+      try {
+        await api("/api/lectures/upload", { method: "POST", body: form });
+        document.getElementById("lec-subject").value = "";
+        fileInput.value = "";
+        await loadSubjectsAndLectures();
+        await buildWeeklyPlan();
+        switchTab("schedule");
+      } catch (err) {
+        msg.className = "msg err";
+        msg.textContent = err.message;
+      } finally {
+        btn.textContent = "تحليل المحاضرة وإضافتها للجدول";
+        btn.disabled = false;
+      }
+    }
+
+    async function addSubject() {
+      if (!authToken) return alert("سجّل الدخول من تبويب «حسابي» أولاً.");
+      const name = document.getElementById("subj-name").value.trim();
+      const diff = parseInt(document.getElementById("subj-diff").value, 10);
+      const hours = parseFloat(document.getElementById("subj-hours").value);
+      const color = document.getElementById("subj-color").value;
+      if (!name) return;
+
+      await api("/api/subjects", {
+        method: "POST",
+        body: JSON.stringify({ name, natural_difficulty: 3, user_difficulty: diff, hours, color }),
+      });
+      document.getElementById("subj-name").value = "";
+      await loadSubjectsAndLectures();
+      await buildWeeklyPlan();
+      switchTab("schedule");
+    }
+
+    async function removeLecture(id) {
+      if (!authToken || !id) return;
+      await api(`/api/lectures/${id}`, { method: "DELETE" });
+      await loadSubjectsAndLectures();
+      await buildWeeklyPlan();
+    }
+
+    async function removeSubject(id) {
+      if (!authToken) return;
+      await api(`/api/subjects/${id}`, { method: "DELETE" });
+      await loadSubjectsAndLectures();
+      await buildWeeklyPlan();
+    }
+
+    function toggleAuthMode(mode) {
+      document.getElementById("auth-tab-login").classList.toggle("active", mode === "login");
+      document.getElementById("auth-tab-reg").classList.toggle("active", mode === "register");
+      document.getElementById("login-form").classList.toggle("hidden", mode !== "login");
+      document.getElementById("register-form").classList.toggle("hidden", mode !== "register");
+      document.getElementById("auth-msg").textContent = "";
+    }
+
+    async function demoLogin(username) {
+      const data = await api("/api/auth/demo-login", {
+        method: "POST",
+        body: JSON.stringify({ username }),
+      });
+      authToken = data.token;
+      localStorage.setItem("scheduler_token", authToken);
+      await setLoggedInUI(data.user);
+      await buildWeeklyPlan();
+      switchTab("schedule");
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const msg = document.getElementById("auth-msg");
+      try {
+        const data = await api("/api/auth/login", {
+          method: "POST",
+          body: JSON.stringify({
+            identifier: document.getElementById("login-ident").value,
+            password: document.getElementById("login-pass").value,
+          }),
+        });
+        authToken = data.token;
+        localStorage.setItem("scheduler_token", authToken);
+        await setLoggedInUI(data.user);
+        await buildWeeklyPlan();
+        switchTab("schedule");
+      } catch (err) {
+        msg.className = "msg err";
+        msg.textContent = err.message;
+      }
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const msg = document.getElementById("auth-msg");
+      try {
+        const data = await api("/api/auth/register", {
+          method: "POST",
+          body: JSON.stringify({
+            full_name: document.getElementById("reg-name").value,
+            username: document.getElementById("reg-user").value,
+            email: document.getElementById("reg-email").value,
+            password: document.getElementById("reg-pass").value,
+          }),
+        });
+        authToken = data.token;
+        localStorage.setItem("scheduler_token", authToken);
+        await setLoggedInUI(data.user);
+        await buildWeeklyPlan();
+        switchTab("materials");
+      } catch (err) {
+        msg.className = "msg err";
+        msg.textContent = err.message;
+      }
+    }
+
+    async function logout() {
+      try { await api("/api/auth/logout", { method: "POST" }); } catch {}
+      authToken = "";
+      localStorage.removeItem("scheduler_token");
+      document.getElementById("auth-card").classList.remove("hidden");
+      document.getElementById("profile-card").classList.add("hidden");
+      document.getElementById("top-user-text").textContent = "حساب الطالب";
+      document.getElementById("status-dot").classList.remove("active");
+      document.getElementById("status-text").textContent = "اختر حساباً من «حسابي» أو أنشئ حساباً جديداً للبدء.";
+      await buildWeeklyPlan();
+    }
+
+    async function setLoggedInUI(user) {
+      document.getElementById("auth-card").classList.add("hidden");
+      document.getElementById("profile-card").classList.remove("hidden");
+      document.getElementById("profile-name").textContent = `أهلاً ${user.full_name}`;
+      document.getElementById("profile-email").textContent = `@${user.username} · ${user.email}`;
+      document.getElementById("top-user-text").textContent = user.full_name;
+      document.getElementById("status-dot").classList.add("active");
+      document.getElementById("status-text").textContent = `متصل بحساب ${user.full_name} — يتم حفظ بياناتك وتحديث جدولك الأسبوعي تلقائياً.`;
+    }
+
+    async function submitLog(e) {
+      e.preventDefault();
+      const msg = document.getElementById("log-msg");
+      if (!authToken) {
+        msg.className = "msg err";
+        msg.textContent = "سجّل الدخول من «حسابي» أولاً.";
+        return;
+      }
+      try {
+        await api("/api/logs", {
+          method: "POST",
+          body: JSON.stringify({
+            task_name: document.getElementById("log-task").value,
+            time_of_day: document.getElementById("log-time").value,
+            task_difficulty: document.getElementById("log-diff").value,
+            energy_level: document.getElementById("log-energy").value,
+            focus_score: parseInt(document.getElementById("log-focus").value, 10),
+            completed: document.getElementById("log-completed").value === "true",
+          }),
+        });
+        msg.className = "msg ok";
+        msg.textContent = "تم حفظ الجلسة وتحديث نمطك في الجدول الأسبوعي!";
+        document.getElementById("log-task").value = "";
+        await buildWeeklyPlan();
+      } catch (err) {
+        msg.className = "msg err";
+        msg.textContent = err.message;
+      }
+    }
+
+    (async () => {
+      try {
+        const health = await api("/api/health");
+        document.getElementById("footer-db-info").textContent =
+          `Study Scheduler AI · قاعدة البيانات: ${health.database_backend}`;
+      } catch {}
+      if (authToken) {
+        try {
+          const me = await api("/api/auth/me");
+          await setLoggedInUI(me.user);
+        } catch {
+          authToken = "";
+          localStorage.removeItem("scheduler_token");
+        }
+      }
+      await buildWeeklyPlan();
+    })();
+  </script>
+</body>
+</html>
